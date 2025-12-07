@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Task</title>
+</head>
+<body>
+
+<h2>Edit Task</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" value="{{ task.title }}" required><br>
+    <textarea name="description">{{ task.description }}</textarea><br>
+    <input type="date" name="due_date" value="{{ task.due_date|date:'Y-m-d' }}" required><br>
+
+    <select name="priority">
+        <option {{ task.priority == "High" | yesno:"selected," }}>High</option>
+        <option {{ task.priority == "Medium" | yesno:"selected," }}>Medium</option>
+        <option {{ task.priority == "Low" | yesno:"selected," }}>Low</option>
+    </select><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

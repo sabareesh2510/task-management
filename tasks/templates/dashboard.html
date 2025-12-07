@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f5f7fa;
+    }
+
+    h2 {
+        text-align: left;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .add-task {
+        display: inline-block;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    .add-task:hover {
+        text-decoration: underline;
+    }
+
+    /* Responsive Table Wrapper */
+    .table-responsive {
+        overflow-x: auto;
+        margin-top: 10px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px; /* prevents table squishing */
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    th {
+        background-color: #e9ecef;
+    }
+
+    /* Action Links */
+    .action-link {
+        margin-right: 10px;
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .action-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+        body {
+            margin: 10px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        table {
+            font-size: 14px;
+            min-width: 500px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Your Tasks</h2>
+
+<a href="{% url 'add_task' %}">Add New Task</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for t in tasks %}
+    <tr>
+        <td>{{ t.title }}</td>
+        <td>{{ t.priority }}</td>
+        <td>{{ t.due_date }}</td>
+        <td>
+            {% if t.is_completed %}
+                Completed
+            {% else %}
+                Pending
+            {% endif %}
+        </td>
+        <td>
+            <a href="{% url 'edit_task' t.id %}">Edit</a> |
+            <a href="{% url 'delete_task' t.id %}">Delete</a> |
+            {% if not t.is_completed %}
+            <a href="{% url 'complete_task' t.id %}">Mark Complete</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
